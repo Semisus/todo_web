@@ -1,4 +1,6 @@
 import streamlit as st
+from jinja2.sandbox import unsafe
+
 import functions
 
 
@@ -15,7 +17,7 @@ def add_task():
 
 st.title("Task Manager App")
 st.subheader("Web version")
-st.write("Tasks:")
+st.write("<i>Tasks:</i>",unsafe_allow_html=True)
 
 
 for index, task in enumerate(tasks):
